@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: rate-limiter-demo
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+ratelimit:
+  # Set to true only when the app runs behind a reverse proxy you control (see README).
+  trust-forwarded-for: false
+  limiters:
+    ping:
+      algorithm: fixed-window
+      limit: 5
+      window: 10s
+    search:
+      algorithm: token-bucket
+      capacity: 3          # a burst of 3 requests ...
+      refill-per-second: 0.5   # ... then one request every 2 seconds
+    reports:
+      algorithm: sliding-window
+      limit: 10
+      window: 1m

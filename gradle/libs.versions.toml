@@ -1,0 +1,10 @@
+# Single place for shared versions. Everything else (JUnit, AssertJ, Spring libraries)
+# gets its version from the Spring Boot BOM, so there is nothing to keep in sync by hand.
+[versions]
+springBoot = "4.2.0"
+
+[libraries]
+spring-boot-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "springBoot" }
+
+[plugins]
+spring-boot = { id = "org.springframework.boot", version.ref = "springBoot" }
